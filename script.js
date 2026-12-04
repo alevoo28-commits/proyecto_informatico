@@ -90,14 +90,14 @@
       const email = String(formData.get("email-corporativo") || "");
       const telefono = String(formData.get("telefono") || "No informado");
       const desafio = String(formData.get("desafio") || "");
-      const subject = encodeURIComponent(`Solicitud de contacto B2B - ${empresa}`);
+      const subject = encodeURIComponent(`Contacto web - ${empresa}`);
       const body = encodeURIComponent(
         `Nombre y cargo: ${nombreCargo}\nEmpresa: ${empresa}\nEmail corporativo: ${email}\nTelefono: ${telefono}\nDesafio principal:\n${desafio}`
       );
 
       // El action mailto abre el cliente de correo del usuario. Si no hay cliente configurado, puede no hacer nada.
       // A futuro se recomienda reemplazar esto con un fetch a un endpoint real (ej. Formspree o API propia).
-      status.textContent = "Solicitud preparada correctamente. Abriremos tu cliente de correo para enviarla al equipo comercial de NexoMatrix. Si no se abre, por favor escríbenos a ale.voo28@gmail.com";
+      status.textContent = "Abriremos tu correo para enviar el mensaje. Si no se abre, escríbenos a ale.voo28@gmail.com o por WhatsApp.";
       status.classList.add("is-success");
       window.location.href = `mailto:ale.voo28@gmail.com?subject=${subject}&body=${body}`;
       form.reset();
